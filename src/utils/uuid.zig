@@ -80,6 +80,11 @@ pub const UUID = struct {
         return .{ .bin = bin };
     }
 
+    /// Query parameter parsing support in hex format
+    pub fn paramParse(_: Allocator, hex: []const u8) !UUID {
+        return try parse(hex);
+    }
+
     pub fn binToHex(bin: []const u8, case: std.fmt.Case) ![36]u8 {
         if (bin.len != 16) {
             return error.InvalidUUID;
